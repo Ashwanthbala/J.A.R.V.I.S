@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080e19" />
+  <title>Jarvis — Personal Learning Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Jarvis home"><span class="brand-mark">J</span><span class="brand-copy"><span class="brand-name">JARVIS</span><small>YOUR LEARNING ASSISTANT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav" class="nav">
+        <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="briefing"><span>✦</span> Today's briefing</button>
+        <button class="nav-item" data-page="news"><span>▤</span> News intelligence</button>
+        <button class="nav-item" data-page="ask"><span>⌘</span> Ask Jarvis</button>
+        <button class="nav-item" data-page="subjects"><span>◎</span> World & subjects</button>
+        <button class="nav-item" data-page="learning"><span>✧</span> Learning studio</button>
+        <button class="nav-item" data-page="system"><span>⌁</span> System monitor</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">LOCAL AI STATUS</div>
+        <div class="status-line"><i class="status-dot" id="statusDot"></i><span id="connectionLabel">Checking Ollama…</span></div>
+        <div class="model-name" id="modelLabel">qwen3:8b</div>
+        <div class="side-foot">LOCAL-FIRST · PRIVATE BY DESIGN</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR PERSONAL LEARNING ASSISTANT</div><div class="breadcrumb" id="breadcrumb">Overview <span>/</span> Today's briefing</div></div>
+        <div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button><div class="avatar">J</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div class="hero-content"><div class="eyebrow cyan">JARVIS · DAILY EDITION</div><h1>Understand the world.<br><em>Connect the dots.</em></h1><p>Your personal learning assistant turns current events into durable knowledge — across science, geography, history, economics, geopolitics and engineering.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="briefing">Read today's briefing</button><button class="btn btn-ghost" data-goto="news">Explore today's signals <span>↗</span></button><button class="btn btn-ghost" data-goto="ask">Ask Jarvis</button><button class="btn btn-ghost" id="collectFeeds">Collect RSS feeds</button><button class="btn btn-ghost" id="buildBriefing">Build briefing</button></div></div>
+          <div class="hero-orbit"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">◈</div><span class="orbit-node node-a">SCIENCE</span><span class="orbit-node node-b">WORLD</span><span class="orbit-node node-c">ECONOMY</span><span class="orbit-node node-d">IDEAS</span></div>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top">ARTICLES LOADED <span>↗</span></div><div class="metric-value" id="metricArticles">—</div><div class="metric-note">From your local knowledge store</div></article>
+          <article class="metric-card"><div class="metric-top">SOURCES <span>⌁</span></div><div class="metric-value" id="metricSources">—</div><div class="metric-note">Distinct publishers and feeds</div></article>
+          <article class="metric-card"><div class="metric-top">SUBJECT AREAS <span>◎</span></div><div class="metric-value" id="metricSubjects">—</div><div class="metric-note">Topics represented in your feed</div></article>
+          <article class="metric-card"><div class="metric-top">LOCAL AI ENGINE <span class="live-tag">LOCAL</span></div><div class="metric-value model-metric">QWEN 3</div><div class="metric-note" id="modelMetric">qwen3:8b · Ollama</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">THE BRIEFING</div><h2>Today's briefing</h2></div><button class="text-link" data-goto="briefing">Open full briefing →</button></div><div id="overviewStories" class="story-list"></div></section>
+          <section class="panel spectrum-panel"><div class="section-heading"><div><div class="eyebrow">YOUR KNOWLEDGE MAP</div><h2>Knowledge spectrum</h2></div><span class="subtle-icon">◉</span></div><div id="categoryBars" class="category-bars"></div><div class="learning-loop"><div class="eyebrow">THE JARVIS LOOP</div><h3>From headline to understanding</h3><ol><li>Discover a signal</li><li>Understand the context</li><li>Connect foundational concepts</li><li>Test your understanding</li><li>Retain and revisit</li></ol></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-briefing">
+        <div class="page-heading"><div><div class="eyebrow">YOUR DAILY LEARNING BRIEF</div><h1>Today's briefing</h1><p>What happened, why it matters, and the ideas that help you understand it.</p></div><button class="btn btn-primary" id="briefingAction">Build today's briefing</button></div>
+        <div class="briefing-meta" id="briefingMeta"></div>
+        <div id="briefingStories" class="briefing-stories"></div>
+      </section>
+
+      <section class="page" id="page-news">
+        <div class="page-heading"><div><div class="eyebrow">INTELLIGENCE FEED</div><h1>News intelligence</h1><p>Filter, inspect and compare the signals entering your knowledge system.</p></div><div class="count-pill" id="newsCount">0 STORIES</div></div>
+        <div class="filter-row"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search headlines, topics, keywords…"></label><select id="sourceFilter"><option value="all">All sources</option></select><select id="categoryFilter"><option value="all">All subjects</option></select></div>
+        <div id="newsStories" class="news-grid"></div>
+      </section>
+
+      <section class="page" id="page-ask">
+        <div class="page-heading"><div><div class="eyebrow">LOCAL KNOWLEDGE ASSISTANT</div><h1>Ask Jarvis</h1><p>Go beyond the headline. Understand the systems, history and ideas underneath.</p></div><div class="local-pill"><i class="status-dot"></i> LOCAL INFERENCE</div></div>
+        <div class="chat-layout"><div class="chat-main panel"><div class="chat-welcome"><div class="chat-symbol">◈</div><h2>What are you curious about?</h2><p>Ask a question. Jarvis will use your recent news context and your local Qwen model to help explain it.</p></div><div id="chatMessages" class="chat-messages"></div><form id="askForm" class="chat-composer"><textarea id="questionInput" rows="2" placeholder="e.g. Why is India's geography important for trade and geopolitics?"></textarea><button class="send-btn" type="submit" aria-label="Send question">↑</button></form><div class="composer-note">Your prompt is sent to your configured local Ollama endpoint.</div></div><aside class="prompt-panel panel"><div class="eyebrow">TRY ASKING</div><h3>Explore a connection</h3><button class="prompt-suggestion">Why do semiconductor supply chains matter geopolitically?</button><button class="prompt-suggestion">How does the Indian monsoon affect the economy?</button><button class="prompt-suggestion">Explain inflation through first principles.</button><button class="prompt-suggestion">What makes the Indian Ocean strategically important?</button><div class="context-note"><span>ⓘ</span><p>Current version uses recent article rows as context. Semantic search (RAG) can be connected in a later iteration.</p></div></aside></div>
+      </section>
+
+      <section class="page" id="page-subjects">
+        <div class="page-heading"><div><div class="eyebrow">A MAP OF HUMAN KNOWLEDGE</div><h1>World & subjects</h1><p>Explore the major lenses through which Jarvis organizes the world.</p></div></div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </section>
+
+      <section class="page" id="page-learning">
+        <div class="page-heading"><div><div class="eyebrow">KNOWLEDGE RETENTION</div><h1>Learning studio</h1><p>Turn information into understanding, then understanding into long-term recall.</p></div></div>
+        <div class="learning-hero"><div class="eyebrow cyan">TODAY'S LEARNING SESSION</div><h2>20 minutes of<br><em>deliberate learning.</em></h2><p>Choose one important story, learn the underlying concepts, then retrieve the knowledge without looking.</p></div>
+        <div class="panel lesson-panel"><label for="lessonTopic">Choose a topic to study</label><select id="lessonTopic" class="wide-select"></select><label for="lessonLevel">Explanation level</label><select id="lessonLevel" class="wide-select"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select><button class="btn btn-primary" id="createLesson">✧ Create my learning session</button><div id="lessonOutput" class="lesson-output"></div></div>
+        <div class="study-rhythm"><div><b>05 MIN</b><span>Context & core idea</span></div><div><b>10 MIN</b><span>Understand the system</span></div><div><b>05 MIN</b><span>Recall & quiz</span></div></div>
+      </section>
+
+      <section class="page" id="page-system">
+        <div class="page-heading"><div><div class="eyebrow">UNDER THE HOOD</div><h1>System monitor</h1><p>Inspect the local components powering your intelligence workspace.</p></div><button class="btn btn-ghost" id="testOllama">Test connection ↻</button></div>
+        <div class="system-grid"><article class="panel system-card"><div class="eyebrow">LOCAL MODEL RUNTIME</div><div class="system-icon">⌘</div><h2>Ollama</h2><p id="ollamaStatus">Checking connection…</p><div class="system-detail">ENDPOINT <b id="ollamaEndpoint">http://localhost:11434</b></div><div class="system-detail">MODEL <b id="ollamaModel">qwen3:8b</b></div></article><article class="panel system-card"><div class="eyebrow">KNOWLEDGE STORE</div><div class="system-icon">▤</div><h2>SQLite</h2><p id="dbStatus">Waiting for backend configuration.</p><div class="system-detail">ARTICLES <b id="dbArticleCount">—</b></div><div class="system-detail">SOURCES <b id="dbSourceCount">—</b></div></article><article class="panel system-card"><div class="eyebrow">FRONTEND</div><div class="system-icon">◈</div><h2>Jarvis UI</h2><p>Standalone HTML, CSS and JavaScript interface.</p><div class="system-detail">MODE <b>API-READY</b></div><div class="system-detail">VERSION <b>0.1.0</b></div></article></div>
+        <div class="panel integration-panel"><div class="eyebrow">BACKEND CONNECTION</div><h2>Connect your existing Python project</h2><p>Configure the API base URL in <code>app.js</code>. The UI expects article and chat endpoints; an example contract is included in the setup notes.</p><pre><code>GET  /api/articles
+GET  /api/stats
+POST /api/ask       { "question": "..." }
+POST /api/lesson    { "topic": "...", "level": "Intermediate" }
+GET  /api/health</code></pre></div>
+      </section>
+      <footer class="footer"><span>◈ JARVIS</span><span>YOUR PERSONAL LEARNING ASSISTANT</span><span>BUILD KNOWLEDGE, NOT JUST A FEED.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

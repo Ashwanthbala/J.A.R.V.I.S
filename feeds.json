@@ -1,0 +1,63 @@
+
+[
+  {
+    "name": "BBC World",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "category_hint": "politics_geopolitics"
+  },
+  {
+    "name": "BBC India",
+    "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+    "category_hint": "india_current_affairs"
+  },
+  {
+    "name": "The Hindu National",
+    "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+    "category_hint": "india_current_affairs"
+  },
+  {
+    "name": "The Hindu Tamil Nadu",
+    "url": "https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss",
+    "category_hint": "india_current_affairs"
+  },
+  {
+    "name": "Indian Express India",
+    "url": "https://indianexpress.com/section/india/feed/",
+    "category_hint": "india_current_affairs"
+  },
+  {
+    "name": "Indian Express Explained",
+    "url": "https://indianexpress.com/section/explained/feed/",
+    "category_hint": "history_civilization"
+  },
+  {
+    "name": "PIB Government of India",
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+    "category_hint": "india_current_affairs"
+  },
+  {
+    "name": "RBI Press Releases",
+    "url": "https://rbi.org.in/pressreleases_rss.xml",
+    "category_hint": "economics_finance"
+  },
+  {
+    "name": "BBC Business",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "category_hint": "economics_finance"
+  },
+  {
+    "name": "BBC Science and Environment",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "category_hint": "science_technology"
+  },
+  {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/feed/earth-observatory/image-of-the-day",
+    "category_hint": "geography_environment"
+  },
+  {
+    "name": "ScienceDaily Top Science",
+    "url": "https://www.sciencedaily.com/rss/top/science.xml",
+    "category_hint": "science_technology"
+  }
+]
